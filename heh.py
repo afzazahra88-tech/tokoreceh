@@ -1,8 +1,6 @@
 import streamlit as st
 import pandas as pd
 import os
-import folium
-from streamlit_folium import st_folium
 
 # =========================
 # ⚙️ SESSION STATE
@@ -218,19 +216,18 @@ st.subheader("📍 Lokasi Toko")
 
 col1, col2 = st.columns([2, 1])
 
-with col1:
-    lat, lon = -7.776545388966063,110.37397508062615
+google_maps_link = """
+<iframe 
+    src="https://www.google.com/maps?q=-7.7828,110.3741&hl=es;z=14&output=embed"
+    width="100%" 
+    height="400" 
+    style="border:0;" 
+    allowfullscreen="" 
+    loading="lazy">
+</iframe>
+"""
 
-    m = folium.Map(location=[lat, lon], zoom_start=15)
-
-    folium.Marker(
-        [lat, lon],
-        tooltip="Toko Anggrek",
-        popup="🌸 Toko Anggrek Yogyakarta"
-    ).add_to(m)
-
-    st_folium(m, width="100%", height=400)
-
+st.markdown(google_maps_link, unsafe_allow_html=True)
 with col2:
     st.markdown("""
     **🏪 Alamat Galeri:**  
